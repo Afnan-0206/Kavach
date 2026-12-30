@@ -11,6 +11,19 @@ KAVACH-FHIR is a deterministic, offline, CPU-only healthcare privacy firewall bu
 
 ---
 
+## What you can evaluate locally
+
+This is a research and contest prototype for offline clinical-data privacy processing, not certified anonymization software or a medical product. Test with repository-owned synthetic fixtures or the authorized practice toolkit. Do not use real patient records in a demo or treat reported practice scores as a privacy guarantee.
+
+| Stage | Output to inspect |
+| --- | --- |
+| Ingest authorized synthetic files | Parsed or quarantined inputs |
+| Run the privacy pipeline | Sanitized files and pseudonymized linkage records |
+| Review quality | Structured report, preserved clinical values and flagged limitations |
+| Run local regression tests | Reproducible evidence for repository-owned test scenarios |
+
+Start with the [installation and quickstart](#9-installation-and-quickstart), then review [security assumptions](docs/security.md), the [evaluation method](docs/evaluation.md) and [known limitations](#12-known-limitations-and-trade-offs). The external evaluator is needed to reproduce the practice-toolkit results; do not confuse it with the standalone unit suite.
+
 ## Table of Contents
 
 1. [Overview](#1-overview)
@@ -32,7 +45,7 @@ KAVACH-FHIR is a deterministic, offline, CPU-only healthcare privacy firewall bu
 
 ## 1. Overview
 
-Merging fragmented hospital records for public-health analysis requires balancing two competing invariants: eliminating every re-identifying identifier across heterogeneous schemas and scripts while keeping diagnoses, prescriptions, dosages, lab ranges, vitals, and longitudinal visit timelines intact. KAVACH-FHIR enforces both invariants without external APIs, hosted models, or GPU dependencies.
+Merging fragmented hospital records for public-health analysis requires balancing two competing invariants: reducing identifying information across heterogeneous schemas and scripts while preserving useful diagnoses, prescriptions, dosages, lab ranges, vitals, and longitudinal visit timelines. KAVACH-FHIR aims to balance those objectives without external APIs, hosted models, or GPU dependencies.
 
 ## 2. Problem and Solution
 
