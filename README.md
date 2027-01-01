@@ -227,3 +227,35 @@ Measured on the supplied Secret-Wards practice dataset (`dev/input`: `200` files
 - **Architecture & Evaluation:** [docs/architecture.md](docs/architecture.md) · [docs/evaluation.md](docs/evaluation.md)
 - **Security & Remediation:** [docs/security.md](docs/security.md) · [docs/security_remediation_report.md](docs/security_remediation_report.md)
 - **Historical Diagnostic Snapshots:** [docs/a5_failure_analysis.md](docs/a5_failure_analysis.md) · [docs/k_anonymity_experiment.md](docs/k_anonymity_experiment.md) · [docs/final_red_team_audit.md](docs/final_red_team_audit.md) · [docs/dashboard_redesign.md](docs/dashboard_redesign.md)
+
+## Reproducible synthetic release validation
+
+Run the same Python 3.12 test suite used by GitHub Actions:
+
+```bash
+python -m venv .venv
+# Activate .venv using your shell, then:
+python -m pip install -r requirements-validation.txt
+python -m pytest -q -rxX
+```
+
+The test-only dependency lock captures the versions used for validation. The
+Synthetic release validation workflow runs the full suite in a network
+namespace with loopback only, so local dashboard tests work without any external
+data or services. It reports measured test counts, fixture hashes, Python
+version, and commit. An unexpected pass of a known failure fails the gate so
+the expected-failure marker must be reviewed.
+
+The repository-owned fixture in `tests/fixtures/release_synthetic/` contains
+invented identities, reserved `.invalid` email domains, a CSV, a FHIR-like JSON
+bundle, a bilingual note, and deliberately malformed JSON. Its end-to-end
+contract checks representative identifier suppression, retention of selected
+clinical values, consistent linkage, separation of two synthetic identities,
+quarantine, and byte-for-byte deterministic sanitized outputs and record index.
+The fixed fixture secret is intentionally public and **must never be used in
+production**.
+
+These checks validate only the listed synthetic cases, not real-world
+de-identification guarantees, clinical accuracy, or compliance. The existing
+strict expected failure for unlabeled free-text names remains documented. No
+historical contest score or benchmark is changed by this release gate.

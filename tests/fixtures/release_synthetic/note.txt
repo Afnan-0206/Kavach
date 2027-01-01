@@ -1,0 +1,4 @@
+UHID: UHID-DEMO-ALPHA
+Patient Name: Demo Alpha
+मरीज़ का नाम: डेमो अल्फा
+Vitals: BP 118/76 mmHg, SpO2 99%

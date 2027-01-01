@@ -1,0 +1,1 @@
+{"resourceType":"Bundle","type":"collection","entry":[{"resource":{"resourceType":"Patient","name":[{"text":"Demo Alpha"}],"UHID":"UHID-DEMO-ALPHA","email":"alpha@example.invalid"}},{"resource":{"resourceType":"Observation","code":{"text":"Hb 13.2 g/dL"}}}]}
